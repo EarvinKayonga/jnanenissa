@@ -76,12 +76,11 @@ const expo = (await getCollection('expo')).sort((a, b) => a.data.order - b.data.
 
   <section class="section">
     <div class="wrap">
-      <span class="eyebrow">Boutique terroir & artisanat</span>
+      <span class="eyebrow">Boutique responsable</span>
       <h2>Des produits signés par des femmes</h2>
       <div class="grid cols-3">
         {produits.map((p) => (
           <a class="card" href="/boutique">
-            <Image src={p.image} alt={p.name} widths={[300, 500]} sizes="(min-width: 800px) 360px, 90vw" class="thumb" />
             <h3>{p.name}</h3>
             <p>{p.by}</p>
           </a>

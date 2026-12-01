@@ -1,39 +1,54 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { produits, bientot } from '../data/produits';
 import { site } from '../data/site';
+import olive from '../assets/illustrations/olive-gauche.png';
+import panier from '../assets/illustrations/panier-droite.png';
+const catalogue = `https://wa.me/${site.whatsapp.replace('+', '')}?text=${encodeURIComponent('Bonjour, je souhaite recevoir le catalogue Jnane nissa.')}`;
 ---
-<Base title="Boutique terroir & artisanat" description="Produits du terroir et artisanat marocain signés par des femmes.">
-  <section class="page-head">
-    <div class="wrap">
-      <span class="eyebrow">Boutique terroir & artisanat</span>
+<Base title="Boutique responsable" description="Produits de terroir et d'artisanat sélectionnés avec des femmes et des initiatives locales.">
+  <section class="intro-boutique">
+    <Image src={olive} alt="" class="deco olive" widths={[370]} sizes="30vw" aria-hidden="true" />
+    <Image src={panier} alt="" class="deco panier" widths={[470]} sizes="35vw" aria-hidden="true" />
+
+    <div class="wrap content">
+      <a class="pill" href={catalogue} target="_blank" rel="noopener">Découvrez notre catalogue ici</a>
       <h1>Rapporter un peu du champ des femmes</h1>
-      <p class="lead">Une sélection de produits évoqués dans l'exposition, en formats faciles à transporter et conformes à la réglementation aéroportuaire (30, 50 et 100 ml).</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap grid cols-3">
-      {produits.map((p) => (
-        <article>
-          <Image src={p.image} alt={p.name} widths={[300, 500, 700]} sizes="(min-width: 800px) 360px, 90vw" class="thumb" />
-          <span class="eyebrow">{p.origin}</span>
-          <h3>{p.name}</h3>
-          <p>Par {p.by.charAt(0).toLowerCase() + p.by.slice(1)}.</p>
-          <a class="btn ghost" href={`https://wa.me/${site.whatsapp.replace('+', '')}?text=${encodeURIComponent('Bonjour, je souhaite commander : ' + p.name)}`}>Commander</a>
-        </article>
-      ))}
-    </div>
-  </section>
-  <section class="section alt">
-    <div class="wrap prose">
-      <h2>Bientôt en boutique</h2>
-      <ul>{bientot.map((b) => <li>{b}</li>)}</ul>
-      <p>Les produits sont disponibles à la galerie et par commande. Contactez-nous pour connaître les disponibilités.</p>
+
+      <div class="kicker">
+        <span>Notre démarche</span>
+        <span class="line" aria-hidden="true"></span>
+      </div>
+
+      <h2>Chères visiteuses, chers visiteurs,</h2>
+      <p>Chez Jnane nissa, nous sélectionnons des produits de terroir et d’artisanat issus des régions marocaines, au plus près des femmes, des familles et des initiatives locales qui les font vivre. Nous privilégions des produits de qualité, élaborés à partir de matières premières locales, aux compositions transparentes et aux ingrédients naturels, issus d’une agriculture responsable.</p>
+      <p>Nos partenariats valorisent le travail des femmes et leur autonomie économique.</p>
+      <p>Chaque produit fait écho à notre exposition et invite à découvrir les savoir-faire, les femmes, les hommes, les familles et les territoires qui se cachent derrière ce que nous consommons.</p>
+
+      <p class="closing">Choisir Jnane nissa, c’est consommer local et responsable, soutenir les initiatives féminines et se faire plaisir&nbsp;!</p>
     </div>
   </section>
 </Base>
 
 <style>
-  .thumb { width: 100%; aspect-ratio: 4/5; object-fit: cover; margin-bottom: 1rem; border-radius: var(--radius); }
+  .intro-boutique { position: relative; overflow: hidden; padding: 4rem 0 6rem; }
+  .content { position: relative; z-index: 1; max-width: 700px; text-align: left; }
+  .pill { display: inline-block; background: var(--terra); color: var(--cream); padding: .8rem 1.8rem; border-radius: 999px; text-decoration: none; font-size: .9rem; margin: 0 auto 2rem; }
+  .pill { display: table; margin: 0 auto 2rem; }
+  h1 { text-align: center; font-size: clamp(2.6rem, 5.5vw, 4.4rem); margin-bottom: 3rem; }
+  .kicker { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; }
+  .kicker span:first-child { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
+  .kicker .line { flex: 1; height: 1px; background: var(--gold); }
+  h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); color: var(--green); margin-bottom: 1rem; }
+  .content p { font-size: 1.05rem; }
+  .closing { font-family: var(--serif); font-size: 1.6rem; line-height: 1.35; color: var(--terra); margin-top: 2.5rem; font-weight: 500; }
+  .deco { position: absolute; height: auto; pointer-events: none; z-index: 0; }
+  .olive { left: -10px; top: 12%; width: 230px; }
+  .panier { right: -10px; bottom: 0; width: 270px; }
+  @media (max-width: 800px) {
+    .deco { opacity: .35; }
+    .panier { width: 46vw; opacity: .9; }
+    .olive { width: 34vw; opacity: .45; }
+    .content { padding: 0 1.2rem; }
+  }
 </style>
