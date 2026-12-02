@@ -2,13 +2,17 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import amandes from '../assets/photos/amandes-panorama.jpg';
 import heroArabe from '../assets/photos/hero-arabe.jpg';
+import maroc from '../assets/illustrations/maroc.svg?url';
 import explorerA from '../assets/photos/explorer-a.png';
 import explorerB from '../assets/photos/explorer-b.png';
 import explorerC from '../assets/photos/explorer-c.png';
 import { produits } from '../data/produits';
 ---
 <Base>
+  <Image src={amandes} alt="Amandes en coque" widths={[1068, 2137]} sizes="100vw" class="panorama" />
+
   <section class="hero">
     <div class="wrap grid cols-2">
       <div>
@@ -26,14 +30,19 @@ import { produits } from '../data/produits';
   </section>
 
   <section class="section">
-    <div class="wrap grid cols-2">
-      <div>
-        <span class="eyebrow">La galerie</span>
-        <h2>Le travail précieux des femmes qui font vivre notre terroir</h2>
-      </div>
-      <div>
-        <p>Jnane nissa est une galerie culturelle interactive à Tanger, créée par une franco-marocaine titulaire d'un doctorat. Elle est dédiée à la découverte du travail des femmes qui valorise notre terroir et notre artisanat.</p>
-        <p>Une exposition permanente, un espace d'écoute et d'enregistrement pour le podcast Jnane nissa, un coin lecture, des ateliers et une boutique forment un seul univers.</p>
+    <div class="wrap">
+      <h2>Une matinée ou un après-midi pour voyager</h2>
+      <p class="lead">Réservez chez Jnane nissa, c'est s'accorder un moment privilégié pour visiter notre exposition. C'est aussi vivre une expérience immersive et accéder à des produits de qualité.</p>
+      <h2 class="ou">Où&nbsp;?</h2>
+    </div>
+  </section>
+
+  <section class="section pt0">
+    <div class="wrap">
+      <p class="proximite">À proximité de l'aéroport Ibn Battouta de Tanger</p>
+      <div class="cartes">
+        <iframe class="carte-tanger" title="Localisation de Jnane nissa à Tanger" src="https://www.google.com/maps?q=35.720532,-5.877921&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <img class="carte-maroc" src={maroc} alt="Carte du Maroc avec Tanger signalé" />
       </div>
     </div>
   </section>
@@ -90,6 +99,13 @@ import { produits } from '../data/produits';
 </Base>
 
 <style>
+  .panorama { display: block; width: 100%; height: clamp(200px, 28vw, 400px); object-fit: cover; }
+  .pt0 { padding-top: 0; }
+  .ou { color: var(--terra); margin-top: 2.5rem; }
+  .proximite { font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 3rem); color: var(--green); margin: 0 0 1.8rem; line-height: 1.15; }
+  .cartes { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; align-items: stretch; }
+  .carte-tanger { width: 100%; height: 480px; border: 0; border-radius: var(--radius); }
+  .carte-maroc { width: 100%; height: auto; align-self: center; }
   .hero { padding: 4.5rem 0; background: var(--sand); }
   .hero .eyebrow { color: var(--rose-deep); }
   .hero h1 { color: var(--green); font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1.12; }
@@ -100,17 +116,17 @@ import { produits } from '../data/produits';
   .explore-card { display: block; background: #fffaf2; border: 1px solid rgba(194,100,58,.2); text-decoration: none; color: inherit; transition: .2s; }
   .explore-card:hover { border-color: var(--terra); }
   .explore-card img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; }
-  .tag-label { display: block; padding: 1rem 1.2rem 0; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
-  .explore-card p { padding: .4rem 1.2rem 1.3rem; margin: 0; font-size: .95rem; }
+  .tag-label { display: block; padding: 1rem 1.2rem 0; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
+  .explore-card p { padding: .4rem 1.2rem 1.3rem; margin: 0; font-size: 1.05rem; }
   .produits { margin-top: 2rem; }
   .produit { display: block; text-decoration: none; color: inherit; }
   .produit h3 { color: var(--green); font-size: 1.6rem; margin: 0 0 .4rem; }
-  .produit p { margin: 0; font-size: .95rem; }
+  .produit p { margin: 0; font-size: 1.05rem; }
   .produit:hover h3 { color: var(--rose-deep); }
   .more { margin: 2.5rem 0 1rem; text-align: center; font-family: var(--serif); font-size: 1.8rem; color: var(--terra); }
   .center { text-align: center; }
   .cta-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 0; }
-  .cta { display: inline-flex; align-items: center; justify-content: center; height: 3.4rem; padding: 0 1.2rem; white-space: nowrap; border-radius: 999px; border: 1px solid transparent; font-family: var(--sans); font-size: .92rem; letter-spacing: 0; text-transform: none; text-decoration: none; margin: 0; transition: .2s; }
+  .cta { display: inline-flex; align-items: center; justify-content: center; height: 3.4rem; padding: 0 1.2rem; white-space: nowrap; border-radius: 999px; border: 1px solid transparent; font-family: var(--sans); font-size: 1rem; letter-spacing: 0; text-transform: none; text-decoration: none; margin: 0; transition: .2s; }
   .cta.olive { background: var(--green); color: var(--cream); }
   .cta.olive:hover { background: #4e5229; }
   .cta.gold { background: var(--gold); color: var(--ink); }
@@ -118,5 +134,5 @@ import { produits } from '../data/produits';
   .cta.rose { background: var(--rose-deep); color: var(--cream); }
   .cta.rose:hover { background: #a9522c; }
   .center .cta { margin: 0 auto; }
-  @media (max-width: 700px) { .hero { padding: 3rem 0; } .hero-art { max-height: 360px; } .cta { width: 100%; } }
+  @media (max-width: 700px) { .hero { padding: 3rem 0; } .hero-art { max-height: 360px; } .cta { width: 100%; } .cartes { grid-template-columns: 1fr; } .carte-tanger { height: 340px; } }
 </style>

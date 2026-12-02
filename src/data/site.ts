@@ -1,6 +1,6 @@
 export const site = {
   name: 'Jnane nissa',
-  arabic: 'جنان النسا',
+  arabic: 'جنان النساء',
   slogan: 'Le champ des femmes',
   city: 'Tanger, Maroc',
   founder: 'Nacima Mohamdi',

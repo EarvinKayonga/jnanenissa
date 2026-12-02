@@ -10,7 +10,7 @@ import explorerA from '../assets/photos/explorer-a.png';
 import explorerB from '../assets/photos/explorer-b.png';
 import explorerC from '../assets/photos/explorer-c.png';
 import fondatrice from '../assets/photos/fondatrice.jpg';
-import paysage from '../assets/photos/paysage-collines.jpg';
+import paysage from '../assets/photos/fruits-coque.jpg';
 import echappees from '../assets/presse/echappees.png';
 import arte from '../assets/presse/arte.png';
 import geo from '../assets/presse/geo.png';
@@ -187,7 +187,7 @@ const ig = site.instagram;
   </div>
 
   <div class="panel" id="panel-rejoindre" role="tabpanel" hidden>
-    <Image src={paysage} alt="Collines verdoyantes avec un lac" class="landscape" widths={[882]} sizes="100vw" />
+    <Image src={paysage} alt="Fruits à coque récoltés à la main" class="landscape" widths={[1024, 2048]} sizes="100vw" />
     <div class="wrap join-wrap">
       <span class="eyebrow">Rejoindre l'aventure</span>
       <h2>Jnane nissa est avant tout une aventure collective</h2>
@@ -260,6 +260,7 @@ const ig = site.instagram;
   });
 
   measure();
+  if (headerEl) new ResizeObserver(measure).observe(headerEl);
   window.addEventListener('resize', measure);
   show(location.hash.slice(1));
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
@@ -290,7 +291,7 @@ const ig = site.instagram;
   .arches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
   .arch { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 642' preserveAspectRatio='none'%3E%3Cpath d='M0 252 Q0 240 12 240 L12 190 C12 110 60 80 112 52 C150 32 172 18 180 0 C188 18 210 32 248 52 C300 80 348 110 348 190 L348 240 Q360 240 360 252 L360 628 Q360 642 346 642 L14 642 Q0 642 0 628 Z'/%3E%3C/svg%3E"); -webkit-mask: var(--shape) center / 100% 100% no-repeat; mask: var(--shape) center / 100% 100% no-repeat; aspect-ratio: 360 / 642; padding: 38% 1rem 2rem; text-align: center; color: var(--cream); display: flex; flex-direction: column; align-items: center; }
   .arch svg { width: 44px; height: 44px; margin-top: -1.2rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 1rem; }
-  .arch h3 { color: inherit; font-family: var(--sans); font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: .8rem; }
+  .arch h3 { color: inherit; font-family: var(--sans); font-weight: 500; font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: .8rem; }
   .arch p { font-size: .85rem; line-height: 1.5; margin: 0; }
   .terre { background: var(--terra); }
   .histoire-arch { background: var(--gold); color: #3d2a1a; }
@@ -331,7 +332,7 @@ const ig = site.instagram;
   .panel.alt { background: var(--sand); }
   #panel-presse { padding-top: 4.5rem; }
   #panel-rejoindre { padding-top: 0; }
-  .landscape { display: block; width: 100%; height: auto; }
+  .landscape { display: block; width: 100%; height: clamp(220px, 30vw, 420px); object-fit: cover; }
   .join-wrap { padding-top: 3.5rem; }
   .press-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1.4rem; margin-top: 2rem; }
   .press-card { display: block; text-decoration: none; color: inherit; }

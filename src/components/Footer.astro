@@ -1,11 +1,31 @@
 ---
 import { Image } from 'astro:assets';
-import { nav, site } from '../data/site';
+import { site } from '../data/site';
 import porte from '../assets/photos/porte-footer.png';
 const wa = `https://wa.me/${site.whatsapp.replace('+', '')}`;
+const explorer = [
+  { href: '/', label: 'La galerie', icon: 'galerie' },
+  { href: '/exposition', label: 'Exposition interactive', icon: 'expo' },
+  { href: '/ateliers', label: 'Ateliers découvertes', icon: 'ateliers' },
+  { href: '/boutique', label: 'Boutique responsable', icon: 'boutique' },
+  { href: '/a-propos', label: 'À propos', icon: 'propos' },
+];
 ---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-galerie" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 16l5-5 4 4 3-3 6 6" /><circle cx="8.5" cy="9" r="1.5" /></symbol>
+  <symbol id="i-expo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M10 8l5 3-5 3z" /><path d="M8 20h8M12 16v4" /></symbol>
+  <symbol id="i-ateliers" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3" /><circle cx="7" cy="15" r="3" /><circle cx="17" cy="15" r="3" /></symbol>
+  <symbol id="i-boutique" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="12" rx="1" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></symbol>
+  <symbol id="i-propos" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19l7-7" /></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" /><circle cx="12" cy="10" r="2" /></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.7z" /><path d="M9 10c0 2.8 2.2 5 5 5l1-1.2-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" /></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6 8.5-6" /></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" /></symbol>
+</svg>
+
 <footer>
-  <div class="wrap cols">
+  <div class="cols">
     <div class="brand-block">
       <svg class="mark" viewBox="0 0 80 80" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="1.3">
@@ -22,36 +42,32 @@ const wa = `https://wa.me/${site.whatsapp.replace('+', '')}`;
         </g>
       </svg>
       <p class="brand">{site.name}</p>
-      <p class="sub">Le champ des femmes</p>
-    </div>
-
-    <div class="intro">
-      <p class="tag">Un lieu dédié aux femmes qui cultivent la terre, transmettent les savoir-faire et font vivre les patrimoines marocains.</p>
+      <p class="arabic">{site.arabic}</p>
+      <span class="rule"></span>
+      <p class="tag">Une galerie culturelle dédiée aux patrimoines agricoles et aux savoir-faire des femmes.</p>
       <div class="social">
-        <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" /></svg>
-        </a>
-        <a href={wa} target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.7z" /><path d="M9 10c0 2.8 2.2 5 5 5l1-1.2-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" /></svg>
-        </a>
-        <a href={`mailto:${site.email}`} aria-label="Email">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6 8.5-6" /></svg>
-        </a>
+        <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-insta" /></svg></a>
+        <a href={`mailto:${site.email}`} aria-label="Email"><svg class="ic"><use href="#i-mail" /></svg></a>
       </div>
     </div>
 
-    <div>
-      <h4>Liens rapides</h4>
-      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    <div class="col">
+      <h4>Explorer</h4>
+      <ul>
+        {explorer.map((e) => (
+          <li><a href={e.href}><svg class="ic"><use href={`#i-${e.icon}`} /></svg><span>{e.label}</span></a></li>
+        ))}
+      </ul>
     </div>
 
-    <div>
-      <h4>Infos pratiques</h4>
+    <div class="col">
+      <h4>Nous joindre</h4>
       <ul>
-        <li>{site.city}</li>
-        <li>Sur réservation uniquement</li>
-        <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><span class="row"><svg class="ic"><use href="#i-pin" /></svg><span>{site.city}</span></span></li>
+        <li><a href={`tel:${site.phoneHref}`}><svg class="ic"><use href="#i-phone" /></svg><span>{site.phone}</span></a></li>
+        <li><a href={wa} target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa" /></svg><span>WhatsApp</span></a></li>
+        <li><a href={`mailto:${site.email}`}><svg class="ic"><use href="#i-mail" /></svg><span>{site.email}</span></a></li>
+        <li><a href={site.instagram} target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta" /></svg><span>Instagram</span></a></li>
       </ul>
     </div>
   </div>
@@ -61,29 +77,34 @@ const wa = `https://wa.me/${site.whatsapp.replace('+', '')}`;
 </footer>
 
 <style>
-  footer { position: relative; overflow: hidden; background: var(--footer); color: var(--cream); padding: 4rem 0 1.5rem; font-size: 1rem; font-weight: 300; }
-  .cols { display: grid; grid-template-columns: 1.3fr 1.2fr .8fr 1fr; gap: 2.5rem; position: relative; z-index: 1; padding-right: 14vw; align-items: start; }
-  .mark { width: 64px; height: 64px; color: var(--cream); opacity: .9; margin-bottom: .6rem; }
-  .brand { font-family: var(--serif); font-size: 2.6rem; white-space: nowrap; line-height: 1; margin: 0; font-weight: 500; }
-  .sub { margin: .4rem 0 0; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; opacity: .9; }
-  .tag { max-width: 24em; margin: 0 0 1.4rem; line-height: 1.6; }
+  footer { position: relative; overflow: hidden; background: var(--footer); color: var(--cream); padding: 4.5rem 0 1.5rem; font-size: 1.05rem; font-weight: 300; }
+  .cols { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 0; padding: 0 4vw; padding-right: 36vw; align-items: start; }
+  .brand-block { padding-right: 2.5rem; }
+  .mark { width: 64px; height: 64px; color: var(--cream); opacity: .9; margin-bottom: .8rem; }
+  .brand { font-family: var(--serif); font-size: 2.8rem; white-space: nowrap; line-height: 1; margin: 0; font-weight: 500; }
+  .arabic { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--gold); margin: .4rem 0 0; line-height: 1.3; }
+  .rule { display: block; width: 40px; height: 1px; background: var(--gold); margin: 1.2rem 0; }
+  .tag { max-width: 22em; margin: 0 0 1.6rem; line-height: 1.6; }
   .social { display: flex; gap: 1.2rem; }
-  .social a { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(247,241,232,.55); border-radius: 50%; color: var(--cream); }
+  .social a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(247,241,232,.6); border-radius: 50%; color: var(--cream); }
   .social a:hover { border-color: var(--gold); color: var(--gold); }
-  .social svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  h4 { font-family: var(--sans); font-weight: 500; font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--cream); margin: 0 0 1.3rem; }
+  .col { border-left: 1px dashed rgba(247,241,232,.35); padding-left: 2.5rem; }
+  h4 { font-family: var(--sans); font-weight: 500; font-size: .9rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 1.4rem; }
   ul { list-style: none; padding: 0; margin: 0; }
-  li { margin-bottom: .7rem; }
-  a { text-decoration: none; color: inherit; }
-  a:hover { color: var(--gold); text-decoration: underline; }
-  .door { position: absolute; right: 0; top: 0; bottom: 0; width: 34vw; min-width: 300px; pointer-events: none; -webkit-mask-image: linear-gradient(to left, #000 60%, transparent); mask-image: linear-gradient(to left, #000 60%, transparent); }
+  li { margin-bottom: 1.1rem; }
+  li a, li .row { display: flex; align-items: center; gap: .9rem; color: var(--cream); text-decoration: none; }
+  li a:hover { color: var(--gold); }
+  .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .door { position: absolute; right: 0; top: 0; bottom: 0; width: 36vw; min-width: 300px; pointer-events: none; -webkit-mask-image: linear-gradient(to left, #000 60%, transparent); mask-image: linear-gradient(to left, #000 60%, transparent); }
   .door img { width: 100%; height: 100%; object-fit: cover; object-position: 20% center; }
-  .copy { position: relative; z-index: 1; text-align: center; margin: 3.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(247,241,232,.25); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+  .copy { position: relative; z-index: 1; text-align: center; margin: 3.5rem 4vw 0; padding-top: 1.5rem; border-top: 1px solid rgba(247,241,232,.25); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
   @media (max-width: 900px) {
-    .cols { grid-template-columns: 1fr 1fr; padding-right: 0; }
+    .cols { grid-template-columns: 1fr 1fr; padding-right: 4vw; row-gap: 2.5rem; }
+    .brand-block { grid-column: 1 / -1; }
     .door { opacity: .35; width: 100%; }
   }
   @media (max-width: 560px) {
     .cols { grid-template-columns: 1fr; }
+    .col { border-left: none; padding-left: 0; }
   }
 </style>
