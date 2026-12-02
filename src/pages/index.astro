@@ -3,12 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import amandes from '../assets/photos/amandes-panorama.jpg';
-import heroArabe from '../assets/photos/hero-arabe.jpg';
+import crochet from '../assets/photos/jnane-nissa-crochet.png';
 import maroc from '../assets/illustrations/maroc.svg?url';
-import explorerA from '../assets/photos/explorer-a.png';
-import explorerB from '../assets/photos/explorer-b.png';
-import explorerC from '../assets/photos/explorer-c.png';
-import { produits } from '../data/produits';
 ---
 <Base>
   <Image src={amandes} alt="Amandes en coque" widths={[1068, 2137]} sizes="100vw" class="panorama" />
@@ -25,7 +21,7 @@ import { produits } from '../data/produits';
           <a class="cta rose" href="/boutique">Explorer notre boutique</a>
         </p>
       </div>
-      <Image src={heroArabe} alt="Le nom Jnane nissa en écriture arabe, réalisé en crochet" widths={[540, 1080]} sizes="(min-width: 800px) 500px, 90vw" class="hero-art" />
+      <Image src={crochet} alt="Le nom Jnane nissa en écriture arabe, réalisé en crochet" widths={[500, 999]} sizes="(min-width: 800px) 500px, 90vw" class="hero-art" />
     </div>
   </section>
 
@@ -46,47 +42,6 @@ import { produits } from '../data/produits';
       </div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">Une exposition interactive</span>
-      <h2>Des objets, des gestes, des territoires</h2>
-      <div class="grid cols-3 explore">
-        <a class="explore-card" href="/exposition">
-          <Image src={explorerA} alt="Illustration d’une visiteuse dans l’exposition" widths={[481]} sizes="33vw" />
-          <span class="tag-label">Expositions</span>
-          <p>Des objets, des gestes, des territoires.</p>
-        </a>
-        <a class="explore-card" href="/ateliers">
-          <Image src={explorerB} alt="Illustration d’une femme qui prépare une recette" widths={[481]} sizes="33vw" />
-          <span class="tag-label">Ateliers</span>
-          <p>Apprendre, partager et transmettre ensemble.</p>
-        </a>
-        <a class="explore-card" href="/boutique">
-          <Image src={explorerC} alt="Illustration d’une femme qui choisit un produit en boutique" widths={[481]} sizes="33vw" />
-          <span class="tag-label">Boutique</span>
-          <p>Rapporter un peu du champ des femmes.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">Une boutique responsable</span>
-      <h2>Des produits signés par des femmes</h2>
-      <div class="grid cols-3 produits">
-        {produits.map((p) => (
-          <a class="produit" href="/boutique">
-            <h3>{p.name}</h3>
-            <p>{p.by}</p>
-          </a>
-        ))}
-      </div>
-      <p class="more">Et bien d'autres produits !</p>
-      <p class="center"><a class="cta gold" href="/boutique">Explorer notre boutique</a></p>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -103,19 +58,6 @@ import { produits } from '../data/produits';
   .hero h1 br { display: none; }
   @media (min-width: 701px) { .hero h1 br { display: inline; } .hero .cols-2 { grid-template-columns: 1.5fr 1fr; } }
   .hero-art { width: 100%; height: auto; max-height: 520px; object-fit: contain; }
-  .explore { margin-top: 2rem; }
-  .explore-card { display: block; background: var(--cream); border: 1px solid rgba(194,100,58,.2); text-decoration: none; color: inherit; transition: .2s; }
-  .explore-card:hover { border-color: var(--terra); }
-  .explore-card img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; }
-  .tag-label { display: block; padding: 1rem 1.2rem 0; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
-  .explore-card p { padding: .4rem 1.2rem 1.3rem; margin: 0; font-size: 1.05rem; }
-  .produits { margin-top: 2rem; }
-  .produit { display: block; text-decoration: none; color: inherit; }
-  .produit h3 { color: var(--green); font-size: 1.6rem; margin: 0 0 .4rem; }
-  .produit p { margin: 0; font-size: 1.05rem; }
-  .produit:hover h3 { color: var(--rose-deep); }
-  .more { margin: 2.5rem 0 1rem; text-align: center; font-family: var(--serif); font-size: 1.8rem; color: var(--terra); }
-  .center { text-align: center; }
   .cta-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 0; }
   .cta { display: inline-flex; align-items: center; justify-content: center; height: 3.4rem; padding: 0 1.2rem; white-space: nowrap; border-radius: 999px; border: 1px solid transparent; font-family: var(--sans); font-size: 1rem; letter-spacing: 0; text-transform: none; text-decoration: none; margin: 0; transition: .2s; }
   .cta.olive { background: var(--green); color: var(--cream); }
@@ -124,6 +66,5 @@ import { produits } from '../data/produits';
   .cta.gold:hover { background: #f0b85c; }
   .cta.rose { background: var(--rose-deep); color: var(--cream); }
   .cta.rose:hover { background: #a9522c; }
-  .center .cta { margin: 0 auto; }
   @media (max-width: 700px) { .hero { padding: 3rem 0; } .hero-art { max-height: 360px; } .cta { width: 100%; } .cartes { grid-template-columns: 1fr; } .carte-tanger { height: 340px; } }
 </style>
