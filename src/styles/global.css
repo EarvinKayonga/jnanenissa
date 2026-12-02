@@ -14,9 +14,11 @@
   --sans: 'Jost', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 112.5%; }
+html { scroll-behavior: smooth; font-size: 118.75%; }
 body { margin: 0; overflow-x: hidden; -webkit-text-size-adjust: 100%; background: var(--cream); color: var(--ink); font: 1.15rem/1.7 var(--sans); }
 img { max-width: 100%; display: block; }
+p, li { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.page-head p { text-align: center; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0 0 .5em; color: var(--green); }
 h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); }
@@ -52,7 +54,7 @@ p { margin: 0 0 1em; }
 .prose li { margin-bottom: .4em; }
 
 @media (max-width: 700px) {
-  html { font-size: 100%; }
+  html { font-size: 106.25%; }
   body { font-size: 1.05rem; }
   .wrap { padding: 0 1.1rem; }
   .section { padding: 3rem 0; }

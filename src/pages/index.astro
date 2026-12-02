@@ -3,15 +3,15 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import amandes from '../assets/photos/amandes-panorama.jpg';
-import crochet from '../assets/photos/jnane-nissa-crochet.png';
+import crochet from '../assets/photos/jnane-nissa-crochet-fond.jpg';
 import maroc from '../assets/illustrations/maroc.svg?url';
 ---
 <Base>
   <Image src={amandes} alt="Amandes en coque" widths={[1068, 2137]} sizes="100vw" class="panorama" />
 
   <section class="hero">
-    <div class="wrap grid cols-2">
-      <div>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
         <span class="eyebrow">Galerie culturelle</span>
         <h1>Jnane nissa -<br />{site.slogan}</h1>
         <p class="lead">Un espace unique au Maroc dédié à la découverte des patrimoines agricoles et des savoir-faire des femmes.</p>
@@ -21,8 +21,8 @@ import maroc from '../assets/illustrations/maroc.svg?url';
           <a class="cta rose" href="/boutique">Explorer notre boutique</a>
         </p>
       </div>
-      <Image src={crochet} alt="Le nom Jnane nissa en écriture arabe, réalisé en crochet" widths={[500, 999]} sizes="(min-width: 800px) 500px, 90vw" class="hero-art" />
     </div>
+    <Image src={crochet} alt="Le nom Jnane nissa en écriture arabe, réalisé en crochet" widths={[640, 1254]} sizes="(max-width: 700px) 100vw, 640px" class="hero-art" />
   </section>
 
   <section class="section">
@@ -52,12 +52,14 @@ import maroc from '../assets/illustrations/maroc.svg?url';
   .cartes { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; align-items: stretch; }
   .carte-tanger { width: 100%; height: 480px; border: 0; border-radius: var(--radius); }
   .carte-maroc { width: 100%; height: auto; align-self: center; }
-  .hero { padding: 4.5rem 0; background: var(--sand); }
+  .hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 600px; padding: 4rem 0; background: linear-gradient(180deg, #d0b599, #cdb398 50%, #c6ab8f); }
+  .hero-inner { position: relative; z-index: 1; width: 100%; }
+  .hero-text { max-width: 720px; }
   .hero .eyebrow { color: var(--rose-deep); }
   .hero h1 { color: var(--green); font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1.12; }
   .hero h1 br { display: none; }
-  @media (min-width: 701px) { .hero h1 br { display: inline; } .hero .cols-2 { grid-template-columns: 1.5fr 1fr; } }
-  .hero-art { width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+  @media (min-width: 701px) { .hero h1 br { display: inline; } }
+  .hero-art { position: absolute; top: 0; right: 0; height: 100%; width: auto; aspect-ratio: 1; object-fit: cover; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
   .cta-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 0; }
   .cta { display: inline-flex; align-items: center; justify-content: center; height: 3.4rem; padding: 0 1.2rem; white-space: nowrap; border-radius: 999px; border: 1px solid transparent; font-family: var(--sans); font-size: 1rem; letter-spacing: 0; text-transform: none; text-decoration: none; margin: 0; transition: .2s; }
   .cta.olive { background: var(--green); color: var(--cream); }
@@ -66,5 +68,5 @@ import maroc from '../assets/illustrations/maroc.svg?url';
   .cta.gold:hover { background: #f0b85c; }
   .cta.rose { background: var(--rose-deep); color: var(--cream); }
   .cta.rose:hover { background: #a9522c; }
-  @media (max-width: 700px) { .hero { padding: 3rem 0; } .hero-art { max-height: 360px; } .cta { width: 100%; } .cartes { grid-template-columns: 1fr; } .carte-tanger { height: 340px; } }
+  @media (max-width: 700px) { .hero { display: block; min-height: 0; padding: 3rem 0 0; } .hero-art { position: static; width: 100%; height: auto; -webkit-mask-image: none; mask-image: none; margin-top: 2rem; } .cta { width: 100%; } .cartes { grid-template-columns: 1fr; } .carte-tanger { height: 340px; } }
 </style>
