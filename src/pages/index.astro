@@ -1,13 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-import { ateliers } from '../data/ateliers';
 import olives from '../assets/photos/olives-femme.jpg';
+import explorerA from '../assets/photos/explorer-a.png';
+import explorerB from '../assets/photos/explorer-b.png';
+import explorerC from '../assets/photos/explorer-c.png';
 import { produits } from '../data/produits';
-
-const expo = (await getCollection('expo')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
 <Base>
   <section class="hero zellige">
@@ -35,57 +34,53 @@ const expo = (await getCollection('expo')).sort((a, b) => a.data.order - b.data.
     </div>
   </section>
 
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Une exposition interactive</span>
+      <h2>Des objets, des gestes, des territoires</h2>
+      <div class="grid cols-3 explore">
+        <a class="explore-card" href="/exposition">
+          <Image src={explorerA} alt="Illustration d’une visiteuse dans l’exposition" widths={[481]} sizes="33vw" />
+          <span class="tag-label">Expositions</span>
+          <p>Des objets, des gestes, des territoires.</p>
+        </a>
+        <a class="explore-card" href="/ateliers">
+          <Image src={explorerB} alt="Illustration d’une femme qui prépare une recette" widths={[481]} sizes="33vw" />
+          <span class="tag-label">Ateliers</span>
+          <p>Apprendre, partager et transmettre ensemble.</p>
+        </a>
+        <a class="explore-card" href="/boutique">
+          <Image src={explorerC} alt="Illustration d’une femme qui choisit un produit en boutique" widths={[481]} sizes="33vw" />
+          <span class="tag-label">Boutique</span>
+          <p>Rapporter un peu du champ des femmes.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section alt">
     <div class="wrap">
-      <span class="eyebrow">Quatre façons de vivre la galerie</span>
-      <div class="grid cols-4 pillars">
-        <a href="/exposition"><h3>Explorez</h3><p>Des panneaux pour voyager à travers les territoires marocains et découvrir le rôle des femmes dans l'agriculture.</p></a>
-        <a href="/exposition"><h3>Expérimentez</h3><p>Des outils agricoles du quotidien pour comprendre les gestes transmis au fil des générations.</p></a>
-        <a href="/ateliers"><h3>Savourez</h3><p>Des ateliers pour fabriquer, déguster et repartir avec un petit cadeau.</p></a>
-        <a href="/boutique"><h3>Rapportez</h3><p>Une sélection de produits du terroir et d'artisanat des femmes de plusieurs régions.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">Exposition interactive</span>
-      <h2>Des objets, des gestes, des territoires</h2>
-      <div class="grid cols-3">
-        {expo.map((e) => (
-          <a class="card" href={`/exposition/${e.id}`}>
-            {e.data.image && <Image src={e.data.image} alt="" widths={[300, 500]} sizes="360px" class="thumb wide" />}
-            <span class="eyebrow">{e.data.kind}</span>
-            <h3>{e.data.title}</h3>
-            <p>{e.data.summary}</p>
-          </a>
-        ))}
-      </div>
-      <p><a class="btn ghost" href="/exposition">Toute l'exposition</a></p>
-    </div>
-  </section>
-
-  <section class="section dark">
-    <div class="wrap">
-      <span class="eyebrow">Ateliers découvertes</span>
+      <span class="eyebrow">Des ateliers découvertes</span>
       <h2>Une matinée ou un après-midi pour voyager</h2>
-      <p class="lead">Argan, safran, rose, néroli, cactus, dattes, olives, amandes… {ateliers.length} ateliers, 500 dh par personne, exposition comprise.</p>
-      <p><a class="btn" href="/ateliers">Voir les ateliers</a></p>
+      <p class="lead">Découvrir les rituels de distillation, percer les secrets des thés marocains, explorer l'apiculture et déguster les miels typiquement marocains, fabriquer sa propre huile de soin…</p>
+      <p><a class="btn pill" href="/ateliers">Découvrir les ateliers</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <span class="eyebrow">Boutique responsable</span>
+      <span class="eyebrow">Une boutique responsable</span>
       <h2>Des produits signés par des femmes</h2>
-      <div class="grid cols-3">
+      <div class="grid cols-3 produits">
         {produits.map((p) => (
-          <a class="card" href="/boutique">
+          <a class="produit" href="/boutique">
             <h3>{p.name}</h3>
             <p>{p.by}</p>
           </a>
         ))}
       </div>
+      <p class="more">Et bien d'autres produits !</p>
+      <p class="center"><a class="btn gold" href="/boutique">Explorer notre boutique</a></p>
     </div>
   </section>
 </Base>
@@ -97,10 +92,22 @@ const expo = (await getCollection('expo')).sort((a, b) => a.data.order - b.data.
   .hero .btn { background: var(--cream); color: var(--green); border-color: var(--cream); }
   .hero .btn.ghost { background: transparent; color: var(--cream); }
   .hero-img { width: 100%; max-height: 640px; object-fit: cover; border-radius: 200px 200px 4px 4px; }
-  .pillars a { text-decoration: none; border-top: 2px solid var(--rose); padding-top: 1rem; }
-  .card { text-decoration: none; display: block; }
-  .card:hover h3 { color: var(--rose-deep); }
-  .wide { aspect-ratio: 3/2; }
-  .thumb { width: 100%; aspect-ratio: 4/5; object-fit: cover; margin-bottom: 1rem; border-radius: var(--radius); }
+  .explore { margin-top: 2rem; }
+  .explore-card { display: block; background: #fffaf2; border: 1px solid rgba(194,100,58,.2); text-decoration: none; color: inherit; transition: .2s; }
+  .explore-card:hover { border-color: var(--terra); }
+  .explore-card img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; }
+  .tag-label { display: block; padding: 1rem 1.2rem 0; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
+  .explore-card p { padding: .4rem 1.2rem 1.3rem; margin: 0; font-size: .95rem; }
+  .btn.pill { background: var(--rose-deep); border-color: var(--rose-deep); color: var(--cream); border-radius: 999px; padding: .9rem 2.2rem; }
+  .btn.pill:hover { background: #a9522c; border-color: #a9522c; }
+  .produits { margin-top: 2rem; }
+  .produit { display: block; text-decoration: none; color: inherit; }
+  .produit h3 { color: var(--green); font-size: 1.6rem; margin: 0 0 .4rem; }
+  .produit p { margin: 0; font-size: .95rem; }
+  .produit:hover h3 { color: var(--rose-deep); }
+  .more { margin: 2.5rem 0 1rem; text-align: center; font-family: var(--serif); font-size: 1.8rem; color: var(--terra); }
+  .center { text-align: center; }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--ink); border-radius: 999px; padding: .9rem 2.2rem; }
+  .btn.gold:hover { background: #f0b85c; border-color: #f0b85c; color: var(--ink); }
   @media (max-width: 700px) { .hero { padding: 3rem 0; } .hero-img { max-height: 380px; } }
 </style>
