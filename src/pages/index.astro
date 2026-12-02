@@ -2,22 +2,26 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-import olives from '../assets/photos/olives-femme.jpg';
+import heroArabe from '../assets/photos/hero-arabe.jpg';
 import explorerA from '../assets/photos/explorer-a.png';
 import explorerB from '../assets/photos/explorer-b.png';
 import explorerC from '../assets/photos/explorer-c.png';
 import { produits } from '../data/produits';
 ---
 <Base>
-  <section class="hero zellige">
+  <section class="hero">
     <div class="wrap grid cols-2">
       <div>
-        <span class="eyebrow">Galerie culturelle · Tanger</span>
-        <h1>{site.slogan}</h1>
-        <p class="lead">{site.tagline}.</p>
-        <p><a class="btn" href="/exposition">Découvrir l'exposition</a> <a class="btn ghost" href="/ateliers">Réserver un atelier</a></p>
+        <span class="eyebrow">Galerie culturelle</span>
+        <h1>Jnane nissa -<br />{site.slogan}</h1>
+        <p class="lead">Un espace unique au Maroc dédié à la découverte des patrimoines agricoles et des savoir-faire des femmes.</p>
+        <p class="hero-actions">
+          <a class="btn" href="/exposition">Découvrir l'exposition</a>
+          <a class="btn gold" href="/ateliers">Réserver un atelier</a>
+          <a class="btn pill" href="/boutique">Explorer notre boutique</a>
+        </p>
       </div>
-      <Image src={olives} alt="Femme présentant un plateau d’olives fraîchement cueillies" widths={[400, 700]} sizes="(min-width: 800px) 480px, 90vw" class="hero-img" />
+      <Image src={heroArabe} alt="Le nom Jnane nissa en écriture arabe, réalisé en crochet" widths={[540, 1080]} sizes="(min-width: 800px) 500px, 90vw" class="hero-art" />
     </div>
   </section>
 
@@ -86,12 +90,11 @@ import { produits } from '../data/produits';
 </Base>
 
 <style>
-  .hero { padding: 5rem 0; color: var(--cream); }
-  .hero h1, .hero .eyebrow { color: var(--cream); }
-  .hero .eyebrow { color: #f0a63a; }
-  .hero .btn { background: var(--cream); color: var(--green); border-color: var(--cream); }
-  .hero .btn.ghost { background: transparent; color: var(--cream); }
-  .hero-img { width: 100%; max-height: 640px; object-fit: cover; border-radius: 200px 200px 4px 4px; }
+  .hero { padding: 4.5rem 0; background: var(--sand); }
+  .hero .eyebrow { color: var(--rose-deep); }
+  .hero h1 { color: var(--green); }
+  .hero-actions .btn { margin-bottom: .6rem; }
+  .hero-art { width: 100%; height: auto; max-height: 520px; object-fit: contain; }
   .explore { margin-top: 2rem; }
   .explore-card { display: block; background: #fffaf2; border: 1px solid rgba(194,100,58,.2); text-decoration: none; color: inherit; transition: .2s; }
   .explore-card:hover { border-color: var(--terra); }
@@ -109,5 +112,5 @@ import { produits } from '../data/produits';
   .center { text-align: center; }
   .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--ink); border-radius: 999px; padding: .9rem 2.2rem; }
   .btn.gold:hover { background: #f0b85c; border-color: #f0b85c; color: var(--ink); }
-  @media (max-width: 700px) { .hero { padding: 3rem 0; } .hero-img { max-height: 380px; } }
+  @media (max-width: 700px) { .hero { padding: 3rem 0; } .hero-art { max-height: 360px; } }
 </style>

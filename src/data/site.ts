@@ -2,7 +2,6 @@ export const site = {
   name: 'Jnane nissa',
   arabic: 'جنان النسا',
   slogan: 'Le champ des femmes',
-  tagline: 'Une galerie culturelle dédiée aux patrimoines agricoles et aux savoir-faire des femmes',
   city: 'Tanger, Maroc',
   founder: 'Nacima Mohamdi',
   phone: '+212 6 72 72 31 95',
