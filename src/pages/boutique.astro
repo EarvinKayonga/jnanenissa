@@ -3,38 +3,44 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import olive from '../assets/illustrations/olive-gauche.png';
-import panier from '../assets/illustrations/panier-droite.png';
+import dattes from '../assets/photos/dattes.jpg';
+import jarre from '../assets/illustrations/jarre-panier.jpg';
 const catalogue = `https://wa.me/${site.whatsapp.replace('+', '')}?text=${encodeURIComponent('Bonjour, je souhaite recevoir le catalogue Jnane nissa.')}`;
 ---
 <Base title="Boutique responsable" description="Produits de terroir et d'artisanat sélectionnés avec des femmes et des initiatives locales.">
+  <Image src={dattes} alt="Dattes récoltées" widths={[1024, 2048]} sizes="100vw" class="bande" />
+
   <section class="intro-boutique">
     <Image src={olive} alt="" class="deco olive" widths={[370]} sizes="30vw" aria-hidden="true" />
-    <Image src={panier} alt="" class="deco panier" widths={[470]} sizes="35vw" aria-hidden="true" />
 
-    <div class="wrap content">
-      <a class="pill" href={catalogue} target="_blank" rel="noopener">Découvrez notre catalogue ici</a>
-      <h1>Rapporter un peu du champ des femmes</h1>
+    <div class="wrap layout">
+      <div class="content">
+        <a class="pill" href={catalogue} target="_blank" rel="noopener">Découvrez notre catalogue ici</a>
+        <h1>Rapporter un peu du champ des femmes</h1>
 
-      <div class="kicker">
-        <span>Notre démarche</span>
-        <span class="line" aria-hidden="true"></span>
+        <div class="kicker">
+          <span>Notre démarche</span>
+          <span class="line" aria-hidden="true"></span>
+        </div>
+
+        <h2>Chères visiteuses, chers visiteurs,</h2>
+        <p>Chez Jnane nissa, nous sélectionnons des produits de terroir et d’artisanat issus des régions marocaines, au plus près des femmes, des familles et des initiatives locales qui les font vivre. Nous privilégions des produits de qualité, élaborés à partir de matières premières locales, aux compositions transparentes et aux ingrédients naturels, issus d’une agriculture responsable.</p>
+        <p>Nos partenariats valorisent le travail des femmes et leur autonomie économique.</p>
+        <p>Chaque produit fait écho à notre exposition et invite à découvrir les savoir-faire, les femmes, les hommes, les familles et les territoires qui se cachent derrière ce que nous consommons.</p>
+
+        <p class="closing">Choisir Jnane nissa, c’est consommer local et responsable, soutenir les initiatives féminines et se faire plaisir&nbsp;!</p>
       </div>
-
-      <h2>Chères visiteuses, chers visiteurs,</h2>
-      <p>Chez Jnane nissa, nous sélectionnons des produits de terroir et d’artisanat issus des régions marocaines, au plus près des femmes, des familles et des initiatives locales qui les font vivre. Nous privilégions des produits de qualité, élaborés à partir de matières premières locales, aux compositions transparentes et aux ingrédients naturels, issus d’une agriculture responsable.</p>
-      <p>Nos partenariats valorisent le travail des femmes et leur autonomie économique.</p>
-      <p>Chaque produit fait écho à notre exposition et invite à découvrir les savoir-faire, les femmes, les hommes, les familles et les territoires qui se cachent derrière ce que nous consommons.</p>
-
-      <p class="closing">Choisir Jnane nissa, c’est consommer local et responsable, soutenir les initiatives féminines et se faire plaisir&nbsp;!</p>
+      <Image src={jarre} alt="" class="jarre" widths={[469, 938]} sizes="(max-width: 800px) 90vw, 460px" aria-hidden="true" />
     </div>
   </section>
 </Base>
 
 <style>
+  .bande { display: block; width: 100%; height: clamp(200px, 26vw, 360px); object-fit: cover; }
   .intro-boutique { position: relative; overflow: hidden; padding: 4rem 0 6rem; }
-  .content { position: relative; z-index: 1; max-width: 700px; text-align: left; }
-  .pill { display: inline-block; background: var(--terra); color: var(--cream); padding: .8rem 1.8rem; border-radius: 999px; text-decoration: none; font-size: .9rem; margin: 0 auto 2rem; }
-  .pill { display: table; margin: 0 auto 2rem; }
+  .layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 3rem; align-items: center; }
+  .content { max-width: 700px; text-align: left; }
+  .pill { display: table; background: var(--terra); color: var(--cream); padding: .8rem 1.8rem; border-radius: 999px; text-decoration: none; font-size: .95rem; margin: 0 auto 2rem; }
   h1 { text-align: center; font-size: clamp(2.6rem, 5.5vw, 4.4rem); margin-bottom: 3rem; }
   .kicker { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; }
   .kicker span:first-child { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
@@ -43,12 +49,14 @@ const catalogue = `https://wa.me/${site.whatsapp.replace('+', '')}?text=${encode
   .content p { font-size: 1.05rem; }
   .closing { font-family: var(--serif); font-size: 1.6rem; line-height: 1.35; color: var(--terra); margin-top: 2.5rem; font-weight: 500; }
   .deco { position: absolute; height: auto; pointer-events: none; z-index: 0; }
-  .olive { left: -10px; top: 12%; width: 230px; }
-  .panier { right: -10px; bottom: 0; width: 270px; }
+  .olive { left: -36px; top: 4%; width: 170px; }
+  .jarre { width: 100%; height: auto; }
   @media (max-width: 800px) {
-    .deco { opacity: .35; }
-    .panier { width: 46vw; opacity: .9; }
-    .olive { width: 34vw; opacity: .45; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .content { min-width: 0; }
     .content { padding: 0 1.2rem; }
+    .jarre { max-width: 420px; margin: 0 auto; }
+    .olive { display: none; }
+    .intro-boutique { padding-top: 2.5rem; }
   }
 </style>

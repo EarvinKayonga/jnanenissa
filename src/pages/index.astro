@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import amandes from '../assets/photos/amandes-panorama.jpg';
 import crochet from '../assets/photos/jnane-nissa-crochet-fond.jpg';
-import maroc from '../assets/illustrations/maroc.svg?url';
+import MoroccoMap from '../components/MoroccoMap.astro';
 ---
 <Base>
   <Image src={amandes} alt="Amandes en coque" widths={[1068, 2137]} sizes="100vw" class="panorama" />
@@ -33,25 +33,69 @@ import maroc from '../assets/illustrations/maroc.svg?url';
     </div>
   </section>
 
-  <section class="section pt0">
-    <div class="wrap">
-      <p class="proximite">À proximité de l'aéroport Ibn Battouta de Tanger</p>
-      <div class="cartes">
-        <iframe class="carte-tanger" title="Localisation de Jnane nissa à Tanger" src="https://www.google.com/maps?q=35.720532,-5.877921&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <img class="carte-maroc" src={maroc} alt="Carte du Maroc avec Tanger signalé" />
+  <section class="visite">
+    <div class="topbar">
+      <span class="brand">Jnane nissa, à Tanger</span>
+      <span class="eyebrow">Au Nord du Maroc · Tanger</span>
+    </div>
+    <div class="hero-map">
+      <div class="map">
+        <iframe title="Localisation de Jnane nissa à Tanger" src="https://www.google.com/maps?q=35.720532,-5.877921&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
+      <aside class="side">
+        <MoroccoMap />
+        <p class="city">Tanger</p>
+        <p class="description">Un espace consacré à la découverte de la place des femmes dans la fabrication des produits de terroir et d'artisanat au Maroc.</p>
+      </aside>
+    </div>
+    <div class="features">
+      <article class="feature f-olive">
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5" /><path d="M3 16h18v3H3z" /><circle cx="7.5" cy="17.5" r="1" /><circle cx="16.5" cy="17.5" r="1" /></svg>
+        <div><h2>À 9 minutes de l'aéroport</h2></div>
+      </article>
+      <article class="feature f-gold">
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /></svg>
+        <div><h2>Une visite intimiste</h2><p>Une exposition, des ateliers découverte et une boutique responsable à découvrir</p></div>
+      </article>
+      <article class="feature f-rose">
+        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        <div><h2>Sur réservation</h2><p>Pour vous accueillir dans les meilleures conditions</p></div>
+      </article>
     </div>
   </section>
 </Base>
 
 <style>
   .panorama { display: block; width: 100%; height: clamp(200px, 28vw, 400px); object-fit: cover; }
-  .pt0 { padding-top: 0; }
   .ou { color: var(--terra); margin-top: 2.5rem; }
-  .proximite { font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 3rem); color: var(--green); margin: 0 0 1.8rem; line-height: 1.15; }
-  .cartes { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; align-items: stretch; }
-  .carte-tanger { width: 100%; height: 480px; border: 0; border-radius: var(--radius); }
-  .carte-maroc { width: 100%; height: auto; align-self: center; }
+  .visite { background: var(--cream); }
+  .visite .topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.6rem 2.5rem; background: var(--terra); color: var(--cream); }
+  .visite .brand { font-family: var(--serif); font-size: 2rem; line-height: 1; }
+  .visite .eyebrow { font-family: var(--sans); font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); margin: 0; text-align: right; }
+  .hero-map { display: grid; grid-template-columns: 2fr 1fr; min-height: 600px; }
+  .map iframe { width: 100%; height: 100%; min-height: 600px; border: 0; display: block; }
+  .side { padding: 3rem 2.2rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #f8f4ea; }
+  .city { font-family: var(--serif); font-style: italic; font-size: 2.4rem; color: var(--terra); margin: 1.2rem 0 0; line-height: 1; }
+  .description { max-width: 22em; margin: 1.8rem 0 0; font-family: var(--sans); font-size: 1.05rem; line-height: 1.7; color: var(--ink); text-align: center; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .feature { min-height: 160px; padding: 2rem 2.2rem; display: flex; gap: 1.2rem; align-items: flex-start; }
+  .feature h2 { font-family: var(--serif); font-weight: 500; font-size: 1.8rem; margin: 0 0 .5rem; line-height: 1.15; }
+  .feature p { margin: 0; font-family: var(--sans); font-size: 1rem; line-height: 1.6; text-align: left; }
+  .f-olive { background: var(--green); color: var(--cream); }
+  .f-olive h2 { color: var(--cream); }
+  .f-gold { background: var(--gold); color: var(--ink); }
+  .f-gold h2 { color: var(--ink); }
+  .f-rose { background: var(--rose); color: #5f2f22; }
+  .f-rose h2 { color: #5f2f22; }
+  .symbol { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-top: .2rem; }
+  @media (max-width: 760px) {
+    .visite .topbar { padding: 1.2rem 1.2rem; flex-direction: column; align-items: flex-start; }
+    .visite .eyebrow { text-align: left; }
+    .hero-map { grid-template-columns: 1fr; }
+    .map iframe { min-height: 380px; }
+    .features { grid-template-columns: 1fr; }
+    .feature { min-height: auto; padding: 1.6rem; }
+  }
   .hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 600px; padding: 4rem 0; background: linear-gradient(180deg, #d0b599, #cdb398 50%, #c6ab8f); }
   .hero-inner { position: relative; z-index: 1; width: 100%; }
   .hero-text { max-width: 720px; }
@@ -68,5 +112,5 @@ import maroc from '../assets/illustrations/maroc.svg?url';
   .cta.gold:hover { background: #f0b85c; }
   .cta.rose { background: var(--rose-deep); color: var(--cream); }
   .cta.rose:hover { background: #a9522c; }
-  @media (max-width: 700px) { .hero { display: block; min-height: 0; padding: 3rem 0 0; } .hero-art { position: static; width: 100%; height: auto; -webkit-mask-image: none; mask-image: none; margin-top: 2rem; } .cta { width: 100%; } .cartes { grid-template-columns: 1fr; } .carte-tanger { height: 340px; } }
+  @media (max-width: 700px) { .hero { display: block; min-height: 0; padding: 3rem 0 0; } .hero-art { position: static; width: 100%; height: auto; -webkit-mask-image: none; mask-image: none; margin-top: 2rem; } .cta { width: 100%; } }
 </style>
