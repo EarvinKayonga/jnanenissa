@@ -97,7 +97,8 @@ import Base from '../../layouts/Base.astro';
   .info-card:nth-child(4) .heading { background: #e87583; }
   .details { margin: 2.4rem 0 0; padding: 0 12px; font-family: var(--sans); font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--ink); }
   .details p { margin: 0 0 .5rem; }
-  .details ul { margin: 0; padding-left: 1.05em; }
+  .details ul { margin: 0; padding-left: 1.3em; list-style: disc; }
+  .details, .details p, .details li { text-align: left; }
   .details li { margin: 0 0 .25rem; }
   @media (max-width: 850px) {
     .infos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
@@ -118,6 +119,9 @@ import Base from '../../layouts/Base.astro';
     .olive { position: relative; display: block; width: 150px; height: 150px; right: auto; top: auto; bottom: auto; margin: 1rem auto 0; }
     .infos { grid-template-columns: 1fr; row-gap: 2.6rem; padding: 1.6rem 8% 2.6rem; }
     .icon-wrap { height: 95px; }
-    .heading { min-height: 62px; }
+    .heading { min-height: 70px; }
+    .icon-wrap { height: 150px; }
+    .icon-wrap img { width: 130px; height: 130px; }
+    .details { font-size: 1.2rem; margin-top: 1.6rem; }
   }
 </style>
