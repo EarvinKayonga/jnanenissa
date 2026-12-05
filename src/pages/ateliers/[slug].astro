@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import SubNav from '../../components/SubNav.astro';
+import { adultes, menuAdultes } from '../../data/ateliers-adultes';
+
+export function getStaticPaths() {
+  return adultes.filter((a) => a.slug).map((a) => ({ params: { slug: a.slug }, props: { atelier: a } }));
+}
+const { atelier } = Astro.props;
+---
+<Base title={atelier.title} description={atelier.title}>
+  <SubNav items={menuAdultes} current={`/ateliers/${atelier.slug}`} />
+  <section class="section">
+    <div class="wrap narrow">
+      <h1 class="mock-title centre">{atelier.title}</h1>
+      <p class="soon">Contenu à venir.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 900px; text-align: center; }
+  .centre { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0 0 1.4rem; }
+  .soon { font-family: var(--old); font-style: italic; color: var(--terra); font-size: 1.3rem; }
+</style>

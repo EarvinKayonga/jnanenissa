@@ -1,0 +1,22 @@
+---
+interface Props { items: { href: string; label: string }[]; current: string; }
+const { items, current } = Astro.props;
+---
+<nav class="subnav" aria-label="Rubriques">
+  <div class="subnav-inner">
+    {items.map((i) => (
+      <a href={i.href} aria-current={i.href === current ? 'page' : undefined}>{i.label}</a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .subnav { border-bottom: 1px solid rgba(194,100,58,.2); background: var(--cream); position: sticky; top: var(--hdr, 0); z-index: 4; }
+  .subnav-inner { display: flex; justify-content: center; gap: 1.8rem; flex-wrap: wrap; padding: 1.1rem 4vw; }
+  .subnav a { text-decoration: none; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: var(--ink); padding: .3rem 0; border-bottom: 2px solid transparent; }
+  .subnav a:hover, .subnav a[aria-current] { color: var(--terra); border-color: var(--terra); }
+  @media (max-width: 700px) {
+    .subnav-inner { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 1.6rem; padding: .9rem 1.2rem; }
+    .subnav a { white-space: nowrap; font-size: .8rem; }
+  }
+</style>

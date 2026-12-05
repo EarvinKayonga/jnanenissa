@@ -40,6 +40,7 @@ const tabs = [
   { id: 'fondatrice', label: 'Notre histoire' },
   { id: 'presse', label: 'Ils parlent de nous' },
   { id: 'rejoindre', label: 'Rejoindre l’aventure' },
+  { id: 'cagnotte', label: 'Cagnotte solidaire' },
 ];
 
 const mailto = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
@@ -220,6 +221,14 @@ const ig = site.instagram;
     </div>
   </div>
 </Base>
+
+  <div class="panel" id="panel-cagnotte" role="tabpanel" hidden>
+    <div class="wrap block" id="cagnotte">
+      <span class="eyebrow">Cagnotte solidaire</span>
+      <h2>Cagnotte solidaire</h2>
+      <p>Contenu à venir.</p>
+    </div>
+  </div>
 
 <script>
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];

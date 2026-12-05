@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SubNav from '../components/SubNav.astro';
+import ruche from '../assets/illustrations/ruche.png';
+const menu = [{ href: '/ateliers-enfants', label: 'Atelier du miel' }];
+---
+<Base title="Ateliers enfants" description="Ateliers découverte pour enfants : l'atelier du miel, dès 4 ans.">
+  <SubNav items={menu} current="/ateliers-enfants" />
+
+  <section class="section">
+    <div class="wrap miel-band">
+      <div>
+        <h1 class="mock-title">Deviens apprenti apiculteur</h1>
+        <p class="quote">« Enfile ton tablier et pars à la découverte du monde fascinant des abeilles et perce les secrets du miel. À toi de jouer ! »</p>
+      </div>
+      <Image src={ruche} alt="Une ruche en bois entourée de fleurs et d'abeilles" widths={[450, 900]} sizes="(max-width: 760px) 90vw, 440px" class="ruche" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="info-grid">
+      <article class="info-card">
+        <div class="info-icon"><img src="/exposition/icone-duree.svg" alt="" /></div>
+        <div class="mock-pill c-terra">Durée</div>
+        <p>1h à 1h30.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-icon"><img src="/exposition/icone-reservation.svg" alt="" /></div>
+        <div class="mock-pill c-gold">Réservation</div>
+        <ul>
+          <li>Sur réservation</li>
+          <li>2 enfants min.</li>
+          <li>6 enfants maximum.</li>
+          <li>Présence parentale obligatoire.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-icon"><img src="/exposition/icone-tarifs.svg" alt="" /></div>
+        <div class="mock-pill c-rose">Tarifs</div>
+        <ul>
+          <li>150dh/enfant</li>
+        </ul>
+        <span class="reduc">Réduction :</span>
+        <ul>
+          <li>Au-delà de 3 enfants, 100dh/enfant supplémentaire</li>
+          <li>Gratuit pour les accompagnants</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <div class="info-icon"><img src="/exposition/silhouette-doree.svg" alt="" /></div>
+        <div class="mock-pill c-olive">Âge</div>
+        <p>4 à 12 ans.</p>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .miel-band { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .miel-band h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0 0 1.2rem; }
+  .quote { font-family: var(--old); font-weight: 700; color: var(--terra); font-size: 1.35rem; line-height: 1.5; text-align: justify; margin: 0; max-width: 34em; }
+  .ruche { width: 100%; height: auto; }
+  @media (max-width: 760px) { .miel-band { grid-template-columns: 1fr; } }
+</style>

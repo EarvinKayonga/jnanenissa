@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import SubNav from '../../components/SubNav.astro';
+import { menuAdultes } from '../../data/ateliers-adultes';
+---
+<Base title="Ateliers adultes" description="Ateliers découverte pour adultes : savoir-faire, traditions et transmission des femmes marocaines.">
+  <SubNav items={menuAdultes} current="/ateliers" />
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h1 class="mock-title centre">Expérimentez les savoir-faire marocains</h1>
+      <p class="quote">« Réservez un atelier en groupe et partez à la découverte du rôle essentiel des femmes dans l'agriculture, l'artisanat et la transmission des savoir-faire. »</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap two-cols">
+      <div>
+        <div class="mock-pill c-terra block-pill">Nos ateliers</div>
+        <ul class="list">
+          <li>Les trésors de la ruche marocaine</li>
+          <li>L'art du thé et des rituels marocains</li>
+          <li>Fleurs du Maroc : parfums et traditions</li>
+          <li>Les secrets des plantes et des infusions</li>
+          <li>L'olivier, arbre de vie et de traditions</li>
+        </ul>
+      </div>
+      <div>
+        <div class="mock-pill c-rose block-pill">Une réservation comprend</div>
+        <ul class="list">
+          <li>3h d'atelier</li>
+          <li>Une entrée à l'exposition offerte</li>
+          <li>Un accès à la boutique responsable</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-cols">
+      <div>
+        <div class="mock-pill c-olive block-pill">Déroulement</div>
+        <ul class="list">
+          <li>Une visite guidée de l'exposition</li>
+          <li>Une introduction ludique et participative</li>
+          <li>Une étape de fabrication</li>
+          <li>Une séance de dégustation</li>
+          <li>Un accès à la boutique responsable</li>
+        </ul>
+      </div>
+      <div>
+        <div class="mock-pill block-pill tarif">Tarification</div>
+        <ul class="list">
+          <li>Min 4 pers.</li>
+          <li>Possibilité de réserver entre amie-s ou en famille.</li>
+          <li>Possibilité de réserver qu'entre femmes</li>
+          <li>500dh/pers</li>
+          <li>dont 5 à 10% versé dans notre <a class="under" href="/a-propos#cagnotte">cagnotte solidaire</a> qui soutient les initiatives féminines.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 900px; }
+  .centre { text-align: center; font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0 0 1.4rem; }
+  .quote { font-family: var(--old); font-weight: 700; color: var(--terra); font-size: 1.35rem; line-height: 1.5; text-align: justify; margin: 0; }
+  .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .block-pill { display: flex; width: max-content; min-width: 14rem; margin: 0 auto 1.6rem; }
+  .tarif { background: #f2b31f; }
+  .list { font-family: var(--old); font-weight: 700; color: #696e48; font-size: 1.3rem; line-height: 1.5; padding-left: 1.4em; margin: 0; list-style: disc; }
+  .list li { margin-bottom: .5rem; }
+  .under { color: #696e48; text-decoration: underline; }
+  @media (max-width: 760px) { .two-cols { grid-template-columns: 1fr; gap: 2.4rem; } .list { font-size: 1.15rem; } }
+</style>

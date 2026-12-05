@@ -12,4 +12,4 @@ Cette fiche accompagne l'alambic exposé et retrace l'histoire du Maroc dans la 
 
 ## Pour aller plus loin
 
-L'atelier [Les rituels de la distillation traditionnelle](/ateliers#distillation) vous permet de composer votre propre huile de soin.
+L'atelier [Les rituels de la distillation traditionnelle](/ateliers) vous permet de composer votre propre huile de soin.

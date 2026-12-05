@@ -14,7 +14,8 @@ export const site = {
 export const nav = [
   { href: '/', label: 'La galerie' },
   { href: '/exposition', label: 'Exposition interactive' },
-  { href: '/ateliers', label: 'Ateliers découvertes' },
+  { href: '/ateliers', label: 'Ateliers adultes' },
+  { href: '/ateliers-enfants', label: 'Ateliers enfants' },
   { href: '/boutique', label: 'Boutique responsable' },
   { href: '/a-propos', label: 'À propos' },
 ];

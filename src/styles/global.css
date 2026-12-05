@@ -12,6 +12,7 @@
   --max: 1180px;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Jost', system-ui, sans-serif;
+  --old: 'Old Standard TT', Georgia, serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; font-size: 118.75%; }
@@ -64,3 +65,21 @@ p { margin: 0 0 1em; }
   .btn { display: block; margin-right: 0; padding: 1rem 1.2rem; }
   .prose h2 { font-size: 1.7rem; }
 }
+
+.mock-title { font-family: var(--old); font-weight: 400; color: var(--green); line-height: 1.15; }
+.mock-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: .5rem 1.8rem; border-radius: 17px; color: #fffaf2; font-family: var(--old); font-weight: 700; font-size: 1.6rem; text-align: center; }
+.info-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem; max-width: 1200px; margin: 0 auto; padding: 1rem 4vw 2rem; }
+.info-card { font-family: var(--old); font-weight: 700; color: #704331; font-size: 1.1rem; line-height: 1.45; text-align: left; min-width: 0; }
+.info-icon { height: 120px; display: flex; align-items: center; justify-content: center; margin-bottom: .8rem; }
+.info-icon img { width: 110px; height: 110px; object-fit: contain; }
+.info-card .mock-pill { width: 100%; margin-bottom: 1.4rem; }
+.info-card ul { margin: 0; padding-left: 1.3em; list-style: disc; }
+.info-card li { margin-bottom: .4rem; }
+.info-card p { margin: 0 0 .4rem; }
+.info-card .reduc { display: block; margin: .4rem 0; color: #bd6946; text-decoration: underline; }
+.c-terra { background: #bd6946; }
+.c-gold { background: #d99500; }
+.c-rose { background: #e87583; }
+.c-olive { background: #696e48; }
+@media (max-width: 850px) { .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .info-grid { grid-template-columns: 1fr; } .mock-pill { font-size: 1.35rem; } }
