@@ -10,6 +10,7 @@ import explorerA from '../assets/photos/explorer-a.png';
 import explorerB from '../assets/photos/explorer-b.png';
 import explorerC from '../assets/photos/explorer-c.png';
 import fondatrice from '../assets/photos/fondatrice.jpg';
+import support from '../assets/photos/support-all-women.png';
 import paysage from '../assets/photos/fruits-coque.jpg';
 import echappees from '../assets/presse/echappees.png';
 import arte from '../assets/presse/arte.png';
@@ -223,11 +224,17 @@ const ig = site.instagram;
 </Base>
 
   <div class="panel" id="panel-cagnotte" role="tabpanel" hidden>
-    <div class="wrap block" id="cagnotte">
-      <span class="eyebrow">Cagnotte solidaire</span>
-      <h2>Cagnotte solidaire</h2>
-      <p>Contenu à venir.</p>
-    </div>
+    <section class="wrap block cagnotte" id="cagnotte">
+      <h2>Ensemble faisons pousser les initiatives des femmes rurales</h2>
+      <p class="subtitle">Et si votre atelier allait plus loin&nbsp;?</p>
+      <p class="intro-title">Chez Jnane nissa, participer à un atelier, c'est aussi faire un geste solidaire&nbsp;!</p>
+      <p class="cg-copy">En valorisant les savoir-faire des femmes et les patrimoines ruraux, nous souhaitons également soutenir celles qui les font vivre.</p>
+      <p class="cg-copy"><strong>Chaque atelier réservé contribue à alimenter une cagnotte solidaire destinée à financer un projet porté par une femme en milieu rural&nbsp;:</strong> développement d'une coopérative, initiative individuelle ou projet familial.</p>
+      <p class="cg-copy">Et parce que cette solidarité se construit ensemble, c'est vous qui choisissez&nbsp;! Lorsque la cagnotte atteint un montant suffisant, plusieurs projets vous sont présentés. Vous votez pour celui que vous souhaitez soutenir et le projet qui recueille le plus de voix reçoit le financement.</p>
+      <p class="closing-title">Votre atelier, votre contribution, votre choix&nbsp;!</p>
+      <p class="cg-copy closing">Ensemble, faisons grandir les initiatives des femmes rurales.</p>
+    </section>
+    <Image src={support} alt="" widths={[682, 1364]} sizes="(max-width: 900px) 100vw, 1000px" class="support-img" />
   </div>
 
 <script>
@@ -342,6 +349,16 @@ const ig = site.instagram;
   .panel.alt { background: var(--sand); }
   #panel-presse { padding-top: 4.5rem; }
   #panel-rejoindre { padding-top: 0; }
+  .cagnotte, .cagnotte * { text-align: center; }
+  .cagnotte { padding-bottom: 0; }
+  .cagnotte h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); max-width: 26em; margin: 0 auto 1rem; }
+  .cagnotte .subtitle { font-family: var(--serif); font-weight: 700; color: var(--terra); font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0 0 1.6rem; }
+  .cagnotte .intro-title { font-family: var(--serif); font-weight: 700; color: var(--green); font-size: 1.3rem; margin: 0 0 .6rem; }
+  .cagnotte .cg-copy { max-width: 46em; margin: 0 auto 1.1rem; font-size: 1.02rem; line-height: 1.7; text-align: center; }
+  .cagnotte .cg-copy strong { color: var(--green); }
+  .cagnotte .closing-title { font-family: var(--serif); font-weight: 700; color: var(--green); font-size: 1.3rem; margin: 2rem 0 .4rem; }
+  .cagnotte .closing { margin-bottom: 0; }
+  .support-img { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; }
   .landscape { display: block; width: 100%; height: clamp(220px, 30vw, 420px); object-fit: cover; }
   .join-wrap { padding-top: 3.5rem; }
   .press-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1.4rem; margin-top: 2rem; }

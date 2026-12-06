@@ -36,7 +36,7 @@ import MoroccoMap from '../components/MoroccoMap.astro';
   <section class="visite">
     <div class="topbar">
       <span class="brand">Jnane nissa, à Tanger</span>
-      <span class="eyebrow">Au Nord du Maroc · Tanger</span>
+      <span class="eyebrow">Au Nord du Maroc</span>
     </div>
     <div class="hero-map">
       <div class="map">
@@ -44,13 +44,12 @@ import MoroccoMap from '../components/MoroccoMap.astro';
       </div>
       <aside class="side">
         <MoroccoMap />
-        <p class="city">Tanger</p>
         <p class="description">Un espace consacré à la découverte de la place des femmes dans la fabrication des produits de terroir et d'artisanat au Maroc.</p>
       </aside>
     </div>
     <div class="features">
       <article class="feature f-olive">
-        <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5" /><path d="M3 16h18v3H3z" /><circle cx="7.5" cy="17.5" r="1" /><circle cx="16.5" cy="17.5" r="1" /></svg>
+        <img class="symbol car" src="/exposition/voiture.svg" alt="" aria-hidden="true" />
         <div><h2>À 9 minutes de l'aéroport</h2></div>
       </article>
       <article class="feature f-gold">
@@ -87,6 +86,7 @@ import MoroccoMap from '../components/MoroccoMap.astro';
   .f-gold h2 { color: var(--ink); }
   .f-rose { background: var(--rose); color: #5f2f22; }
   .f-rose h2 { color: #5f2f22; }
+  .car { width: 44px; height: 44px; flex: none; margin-top: .1rem; }
   .symbol { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-top: .2rem; }
   @media (max-width: 760px) {
     .visite .topbar { padding: 1.2rem 1.2rem; flex-direction: column; align-items: flex-start; }
