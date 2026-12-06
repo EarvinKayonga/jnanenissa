@@ -96,14 +96,14 @@ import MoroccoMap from '../components/MoroccoMap.astro';
     .features { grid-template-columns: 1fr; }
     .feature { min-height: auto; padding: 1.6rem; }
   }
-  .hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 600px; padding: 4rem 0; background: linear-gradient(180deg, #d0b599, #cdb398 50%, #c6ab8f); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: 600px; padding: 4rem 0; background: linear-gradient(180deg, #d0b599, #cdb398 50%, #c6ab8f); }
   .hero-inner { position: relative; z-index: 1; width: 100%; }
   .hero-text { max-width: 720px; }
   .hero .eyebrow { color: var(--rose-deep); }
   .hero h1 { color: var(--green); font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1.12; }
   .hero h1 br { display: none; }
   @media (min-width: 701px) { .hero h1 br { display: inline; } }
-  .hero-art { position: absolute; top: 0; right: 0; height: 100%; width: auto; aspect-ratio: 1; object-fit: cover; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
+  .hero-art { position: absolute; top: 0; right: 0; height: 100%; width: auto; aspect-ratio: 1; object-fit: cover; mix-blend-mode: darken; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
   .cta-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 0; }
   .cta { display: inline-flex; align-items: center; justify-content: center; height: 3.4rem; padding: 0 1.2rem; white-space: nowrap; border-radius: 999px; border: 1px solid transparent; font-family: var(--sans); font-size: 1rem; letter-spacing: 0; text-transform: none; text-decoration: none; margin: 0; transition: .2s; }
   .cta.olive { background: var(--green); color: var(--cream); }
