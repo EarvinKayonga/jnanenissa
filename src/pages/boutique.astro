@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import olive from '../assets/illustrations/olive-gauche.png';
 import dattes from '../assets/photos/dattes.jpg';
-import jarre from '../assets/illustrations/jarre-panier.jpg';
+import jarre from '../assets/illustrations/jarre-panier-fond.png';
 const catalogue = `https://wa.me/${site.whatsapp.replace('+', '')}?text=${encodeURIComponent('Bonjour, je souhaite recevoir le catalogue Jnane nissa.')}`;
 ---
 <Base title="Boutique responsable" description="Produits de terroir et d'artisanat sélectionnés avec des femmes et des initiatives locales.">
@@ -13,11 +13,13 @@ const catalogue = `https://wa.me/${site.whatsapp.replace('+', '')}?text=${encode
   <section class="intro-boutique">
     <Image src={olive} alt="" class="deco olive" widths={[370]} sizes="30vw" aria-hidden="true" />
 
+    <div class="wrap boutique-heading">
+      <h1>Rapporter un peu du champ des femmes</h1>
+      <a class="pill" href={catalogue} target="_blank" rel="noopener">Découvrez notre catalogue ici</a>
+    </div>
+
     <div class="wrap layout">
       <div class="content">
-        <a class="pill" href={catalogue} target="_blank" rel="noopener">Découvrez notre catalogue ici</a>
-        <h1>Rapporter un peu du champ des femmes</h1>
-
         <div class="kicker">
           <span>Notre démarche</span>
           <span class="line" aria-hidden="true"></span>
@@ -30,7 +32,7 @@ const catalogue = `https://wa.me/${site.whatsapp.replace('+', '')}?text=${encode
 
         <p class="closing">Choisir Jnane nissa, c’est consommer local et responsable, soutenir les initiatives féminines et se faire plaisir&nbsp;!</p>
       </div>
-      <Image src={jarre} alt="" class="jarre" widths={[469, 938]} sizes="(max-width: 800px) 90vw, 460px" aria-hidden="true" />
+      <Image src={jarre} alt="" class="jarre" format="png" widths={[469, 938]} sizes="(max-width: 800px) 90vw, 460px" aria-hidden="true" />
     </div>
   </section>
 </Base>
@@ -38,15 +40,16 @@ const catalogue = `https://wa.me/${site.whatsapp.replace('+', '')}?text=${encode
 <style>
   .bande { display: block; width: 100%; height: clamp(200px, 26vw, 360px); object-fit: cover; }
   .intro-boutique { position: relative; overflow: hidden; padding: 4rem 0 6rem; }
-  .layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 3rem; align-items: center; }
+  .boutique-heading { position: relative; z-index: 1; }
+  .layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 3rem; align-items: start; }
   .content { max-width: 700px; text-align: left; }
   .pill { display: table; background: var(--terra); color: var(--cream); padding: .8rem 1.8rem; border-radius: 999px; text-decoration: none; font-size: .95rem; margin: 0 auto 2rem; }
-  h1 { text-align: center; font-size: clamp(2.6rem, 5.5vw, 4.4rem); margin-bottom: 3rem; }
+  h1 { text-align: center; font-size: clamp(2.6rem, 5.5vw, 4.4rem); margin-bottom: 1rem; }
   .kicker { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; }
   .kicker span:first-child { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
   .kicker .line { flex: 1; height: 1px; background: var(--gold); }
   h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); color: var(--green); margin-bottom: 1rem; }
-  .content p { font-size: 1.05rem; }
+  .content p { font-size: calc(1.05rem + 1px); }
   .closing { font-family: var(--serif); font-size: 1.6rem; line-height: 1.35; color: var(--terra); margin-top: 2.5rem; font-weight: 500; }
   .deco { position: absolute; height: auto; pointer-events: none; z-index: 0; }
   .olive { left: -36px; top: 4%; width: 170px; }
