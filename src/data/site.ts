@@ -6,7 +6,7 @@ export const site = {
   founder: 'Nacima Mohamdi',
   phone: '+212 6 72 72 31 95',
   phoneHref: '+212672723195',
-  whatsapp: '+33652009843',
+  whatsapp: '+212672723195',
   email: 'Jnanenissa@gmail.com',
   instagram: 'https://www.instagram.com/Jnane.nissa',
 };
