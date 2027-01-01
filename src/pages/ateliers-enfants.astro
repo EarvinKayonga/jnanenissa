@@ -3,6 +3,12 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SubNav from '../components/SubNav.astro';
 import ruche from '../assets/illustrations/ruche.png';
+import etapeBienvenue from '../assets/illustrations/atelier-enfant-01.png';
+import etapeAbeilles from '../assets/illustrations/atelier-enfant-02.png';
+import etapeFabrication from '../assets/illustrations/atelier-enfant-03.png';
+import etapeMiel from '../assets/illustrations/atelier-enfant-04.png';
+import etapeCreativite from '../assets/illustrations/atelier-enfant-05.png';
+import etapeDiplome from '../assets/illustrations/atelier-enfant-06.png';
 const menu = [{ href: '/ateliers-enfants', label: 'Atelier du miel' }];
 ---
 <Base title="Ateliers enfants" description="Ateliers découverte pour enfants : l'atelier du miel, dès 4 ans.">
@@ -12,9 +18,41 @@ const menu = [{ href: '/ateliers-enfants', label: 'Atelier du miel' }];
     <div class="wrap miel-band">
       <div>
         <h1 class="mock-title">Deviens apprenti apiculteur</h1>
-        <p class="quote">« Enfile ton tablier et pars à la découverte du monde fascinant des abeilles et perce les secrets du miel. À toi de jouer ! »</p>
+        <p class="quote">« Enfile ton tablier, Pars à la découverte du monde fascinant des abeilles et perce les secrets du miel. À toi de jouer ! »</p>
       </div>
       <Image src={ruche} alt="Une ruche en bois entourée de fleurs et d'abeilles" widths={[450, 900]} sizes="(max-width: 760px) 90vw, 440px" class="ruche" />
+    </div>
+  </section>
+
+  <section class="section workshop-flow">
+    <div class="wrap">
+      <h2 class="mock-title flow-title">Déroulement de l’atelier</h2>
+      <div class="steps-list">
+        <article class="workshop-step">
+          <Image src={etapeBienvenue} alt="" class="step-icon" widths={[112, 224]} sizes="(max-width: 600px) 76px, 112px" />
+          <div><h3 class="step-title olive-step">1. Bienvenue aux apiculteurs !</h3><p>Accueil des enfants et des parents et remise de leur tenue d’apiculteur.</p></div>
+        </article>
+        <article class="workshop-step">
+          <Image src={etapeAbeilles} alt="" class="step-icon" widths={[112, 224]} sizes="(max-width: 600px) 76px, 112px" />
+          <div><h3 class="step-title terra-step">2. Entrons dans le monde des abeilles</h3><p>Première découverte de l’univers fascinant des abeilles.</p></div>
+        </article>
+        <article class="workshop-step">
+          <Image src={etapeFabrication} alt="" class="step-icon" widths={[112, 224]} sizes="(max-width: 600px) 76px, 112px" />
+          <div><h3 class="step-title gold-step">3. Les secrets de fabrication du miel</h3><p>Comprendre comment les abeilles fabrique ce précieux trésor.</p></div>
+        </article>
+        <article class="workshop-step">
+          <Image src={etapeMiel} alt="" class="step-icon" widths={[112, 224]} sizes="(max-width: 600px) 76px, 112px" />
+          <div><h3 class="step-title rose-step">4. À chacun son miel !</h3><p>Un jeu sensoriel pour découvrir et reconnaître différentes variétés de miel.</p></div>
+        </article>
+        <article class="workshop-step">
+          <Image src={etapeCreativite} alt="" class="step-icon" widths={[112, 224]} sizes="(max-width: 600px) 76px, 112px" />
+          <div><h3 class="step-title olive-step">05. Place à la créativité</h3><p>Réalisation d’un objet personnalisé autour de l’univers des abeilles.</p></div>
+        </article>
+        <article class="workshop-step">
+          <Image src={etapeDiplome} alt="" class="step-icon" widths={[112, 224]} sizes="(max-width: 600px) 76px, 112px" />
+          <div><h3 class="step-title terra-step">06. Nos apiculteurs diplômés !</h3><p>Un joli diplôme pour célébrer cette aventure et repartir avec un souvenir.</p></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -61,5 +99,17 @@ const menu = [{ href: '/ateliers-enfants', label: 'Atelier du miel' }];
   .miel-band h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0 0 1.2rem; }
   .quote { font-family: var(--old); font-weight: 700; color: var(--terra); font-size: 1.35rem; line-height: 1.5; text-align: justify; margin: 0; max-width: 34em; }
   .ruche { width: 100%; height: auto; }
+  .workshop-flow { background: var(--cream); }
+  .flow-title { text-align: center; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 3rem; }
+  .steps-list { display: grid; gap: 2.4rem; width: min(100%, 980px); margin: 0 auto; }
+  .workshop-step { display: grid; grid-template-columns: minmax(72px, 112px) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: center; }
+  .step-icon { width: 100%; max-height: 140px; height: auto; object-fit: contain; }
+  .step-title { font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.2; margin: 0 0 .25rem; }
+  .olive-step { color: #696e48; }
+  .terra-step { color: #bd6946; }
+  .gold-step { color: #d99500; }
+  .rose-step { color: #e87583; }
+  .workshop-step p { font-family: var(--old); font-weight: 700; font-size: clamp(1.1rem, 1.8vw, 1.35rem); color: #704331; line-height: 1.45; text-align: left; margin: 0; }
   @media (max-width: 760px) { .miel-band { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .steps-list { gap: 1.8rem; } .workshop-step { grid-template-columns: 68px minmax(0, 1fr); gap: .8rem; } .step-title { font-size: 1.3rem; } .workshop-step p { font-size: 1.05rem; } }
 </style>
