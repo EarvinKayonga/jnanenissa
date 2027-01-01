@@ -15,6 +15,24 @@ import theVoyage from '../../assets/illustrations/atelier-the-voyage.png';
 import theFemmes from '../../assets/illustrations/atelier-the-femmes.png';
 import theCreatif from '../../assets/illustrations/atelier-the-creatif.png';
 import theDegustation from '../../assets/illustrations/atelier-the-degustation.png';
+import fleursMaroc from '../../assets/illustrations/atelier-fleurs-fleurs.png';
+import parfumerieMaroc from '../../assets/illustrations/atelier-fleurs-parfumerie.png';
+import eauxFlorales from '../../assets/illustrations/atelier-fleurs-eaux-florales.png';
+import femmesParfums from '../../assets/illustrations/atelier-fleurs-femmes.png';
+import fabriquezHuile from '../../assets/illustrations/atelier-fleurs-fabriquez.png';
+import saveursFlorales from '../../assets/illustrations/atelier-fleurs-saveurs.png';
+import plantesPharmacopee from '../../assets/illustrations/atelier-plantes-pharmacopee.png';
+import plantesJardins from '../../assets/illustrations/atelier-plantes-jardins.png';
+import plantesUsages from '../../assets/illustrations/atelier-plantes-usages.png';
+import plantesFemmes from '../../assets/illustrations/atelier-plantes-femmes.png';
+import plantesCreativite from '../../assets/illustrations/atelier-plantes-herbes.png';
+import plantesPause from '../../assets/illustrations/atelier-plantes-pause.png';
+import olivierArbre from '../../assets/illustrations/atelier-olivier-olivier.png';
+import oliveHuile from '../../assets/illustrations/atelier-olivier-huile.png';
+import olivesCuisine from '../../assets/illustrations/atelier-olivier-olives.png';
+import sacOlives from '../../assets/illustrations/atelier-olivier-sac.png';
+import mortierHuile from '../../assets/illustrations/atelier-olivier-mortier.png';
+import convivialiteOlive from '../../assets/illustrations/atelier-olivier-convivialite.png';
 
 const etapesMiel = [
   { numero: '1.', titre: "Aux origines de l'apiculture marocaine", description: "Partez à la découverte de l'histoire du miel au Maroc et des traditions apicoles qui façonnent ce patrimoine.", icone: rucheHistoire, couleur: 'olive-step' },
@@ -34,11 +52,38 @@ const etapesThe = [
   { numero: '6.', titre: 'L’heure du thé et l’art de recevoir', description: 'Prolongez l’expérience autour d’un assortiment de spécialités marocaines sucrées et/ou salées au miel, accompagné d’un délicieux thé marocain issu de nos régions.', icone: theDegustation, couleur: 'terra-step' },
 ];
 
+const etapesFleurs = [
+  { numero: '1.', titre: 'À la découverte des fleurs et plantes parfumées du Maroc', description: "Partez à la rencontre des richesses botaniques marocaines et explorez les territoires où s'épanouissent fleurs à parfum et plantes aromatiques.", icone: fleursMaroc, couleur: 'olive-step' },
+  { numero: '2.', titre: 'Place du Maroc dans la parfumerie mondiale', description: "Découvrez la place du Maroc dans l'histoire de la parfumerie et les liens qui unissent ses fleurs et ses plantes à l'univers des fragrances mondiales.", icone: parfumerieMaroc, couleur: 'terra-step' },
+  { numero: '3.', titre: 'Les secrets des eaux florales', description: "Explorez l'univers de la fabrication des eaux florales et des ingrédients du parfum au Maroc.", icone: eauxFlorales, couleur: 'gold-step' },
+  { numero: '4.', titre: 'Les savoir-faire des femmes liés aux parfums', description: 'Découvrez le rôle des femmes dans la valorisation des fleurs et des plantes aromatiques, ainsi que dans la transmission des savoir-faire qui leur sont associés.', icone: femmesParfums, couleur: 'rose-step' },
+  { numero: '5.', titre: 'Fabriquez !', description: 'Laissez-vous inspirer par les trésors botaniques du Maroc et composez une huile de soin à votre image.', icone: fabriquezHuile, couleur: 'olive-step' },
+  { numero: '6.', titre: 'Saveurs florales', description: "Prolongez cette parenthèse sensorielle autour d'un thé délicatement parfumé aux fleurs du terroir marocain et d'un assortiment de gourmandises sucrées et salées subtilement agrémentées de notes florales.", icone: saveursFlorales, couleur: 'terra-step' },
+];
+
+const etapesPlantes = [
+  { numero: '1.', titre: 'Aux sources de la pharmacopée marocaine', description: "Partez à la découverte d'un patrimoine végétal ancestral et des traditions marocaines liées aux plantes et aux remèdes naturels.", icone: plantesPharmacopee, couleur: 'olive-step' },
+  { numero: '2.', titre: 'Un voyage au cœur des jardins marocains', description: 'Explorez la richesse des plantes à parfum, des herbes aromatiques, des épices et des fruits qui composent les trésors de nos jardins.', icone: plantesJardins, couleur: 'terra-step' },
+  { numero: '3.', titre: 'Les usages des plantes au quotidien', description: 'Découvrez les usages traditionnels des plantes et les associations qui accompagnent les petits rituels de bien-être et de soin au Maroc.', icone: plantesUsages, couleur: 'gold-step' },
+  { numero: '4.', titre: 'Les femmes et la transmission des savoir et des savoir-faire', description: 'Découvrez le rôle essentiel des femmes dans la cueillette, la préparation et la transmission des savoir-faire liés aux plantes.', icone: plantesFemmes, couleur: 'rose-step' },
+  { numero: '5.', titre: 'Associez les herbes !', description: 'Laissez libre cours à votre créativité en imaginant une tisane personnalisée, inspirée de la diversité des fleurs, plantes, épices et fruits du terroir.', icone: plantesCreativite, couleur: 'olive-step' },
+  { numero: '6.', titre: 'Pause gourmandes aux saveurs marocaines', description: "Prolongez cette parenthèse autour d'une dégustation de tisanes, d'un thé marocain aux saveurs du terroir et d'un assortiment de spécialités marocaines.", icone: plantesPause, couleur: 'terra-step' },
+];
+
+const etapesOlivier = [
+  { numero: '1.', titre: "L'olivier, un patrimoine vivant du Maroc", description: "Partez à la découverte des territoires oléicoles marocains, de leurs paysages et de la richesse d'une culture agricole profondément ancrée dans les traditions du pays.", icone: olivierArbre, couleur: 'olive-step' },
+  { numero: '2.', titre: "Les secrets de l'olive et de son huile", description: "Explorez la diversité des olives et des huiles d'olive et leurs particularités.", icone: oliveHuile, couleur: 'terra-step' },
+  { numero: '3.', titre: "L'olive, entre gastronomie et traditions", description: "Découvrez les multiples usages de l'olive et de son huile dans la cuisine marocaine et les pratiques traditionnelles du quotidien.", icone: olivesCuisine, couleur: 'gold-step' },
+  { numero: '4.', titre: 'Les femmes au cœur des traditions oléicoles', description: "Partez à la rencontre des femmes qui contribuent à cultiver, récolter, transformer et valoriser l'olive au Maroc.", icone: sacOlives, couleur: 'rose-step' },
+  { numero: '5.', titre: 'Composez !', description: 'À vous le mortier et le pilon ! Laissez parler votre créativité en imaginant votre propre huile de table aux saveurs épicées et aromatiques.', icone: mortierHuile, couleur: 'olive-step' },
+  { numero: '6.', titre: "Convivialité autour des saveurs de l'olive", description: "Prolongez l'expérience autour d'un assortiment de spécialités marocaines à base d'olives, de gourmandises sucrées et d'un thé délicatement parfumé aux saveurs de nos régions.", icone: convivialiteOlive, couleur: 'terra-step' },
+];
+
 export function getStaticPaths() {
   return adultes.filter((a) => a.slug).map((a) => ({ params: { slug: a.slug }, props: { atelier: a } }));
 }
 const { atelier } = Astro.props;
-const etapesAtelier = atelier.slug === 'tresors-de-la-ruche' ? etapesMiel : atelier.slug === 'art-du-the' ? etapesThe : null;
+const etapesAtelier = atelier.slug === 'tresors-de-la-ruche' ? etapesMiel : atelier.slug === 'art-du-the' ? etapesThe : atelier.slug === 'fleurs-du-maroc' ? etapesFleurs : atelier.slug === 'secrets-des-plantes' ? etapesPlantes : atelier.slug === 'olivier' ? etapesOlivier : null;
 ---
 <Base title={atelier.title} description={atelier.title}>
   <SubNav items={menuAdultes} current={`/ateliers/${atelier.slug}`} />
