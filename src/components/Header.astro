@@ -10,7 +10,7 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
     <input type="checkbox" id="burger" hidden />
     <label for="burger" class="burger" aria-label="Menu">☰</label>
     <nav>
-      {nav.map((n) => <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      {nav.map((n) => <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.href === '/exposition' ? <><span class="desktop-label">Exposition</span><span class="mobile-label">Exposition interactive</span></> : n.label}</a>)}
     </nav>
   </div>
 </header>
@@ -24,6 +24,7 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
   nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
   nav a { text-decoration: none; text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; padding: .3rem 0; border-bottom: 1px solid transparent; }
   nav a:hover, nav a[aria-current] { border-color: var(--rose); }
+  .mobile-label { display: none; }
   .burger { display: none; font-size: 1.6rem; cursor: pointer; }
   @media (max-width: 1180px) {
     .row { padding-block: .7rem; gap: 1rem; flex-wrap: nowrap; }
@@ -33,6 +34,8 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
     header .row { flex-wrap: wrap; }
     nav { display: none; flex-direction: column; width: 100%; gap: 0; padding-bottom: .5rem; }
     nav a { padding: .9rem 0; font-size: .85rem; border-bottom: 1px solid rgba(107,26,18,.1); }
+    .desktop-label { display: none; }
+    .mobile-label { display: inline; }
     #burger:checked ~ nav { display: flex; }
   }
 </style>
